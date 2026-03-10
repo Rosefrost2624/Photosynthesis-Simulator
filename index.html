@@ -27,6 +27,21 @@ body{
 .slider{
     width:100%;
 }
+
+/* Growth bar */
+.barBackground{
+    background:#ddd;
+    height:20px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.barFill{
+    height:20px;
+    background:green;
+    width:0%;
+    border-radius:10px;
+}
 </style>
 
 </head>
@@ -39,22 +54,28 @@ body{
 
 <div id="plant" class="plant">🌱</div>
 
-<label>☀️ Sunlight</label>
+<label>☀️ Sunlight: <span id="sunValue">50</span></label>
 <input type="range" min="0" max="100" value="50" id="sun" class="slider" oninput="update()">
 
 <br><br>
 
-<label>💧 Water</label>
+<label>💧 Water: <span id="waterValue">50</span></label>
 <input type="range" min="0" max="100" value="50" id="water" class="slider" oninput="update()">
 
 <br><br>
 
-<label>🌬 CO₂</label>
+<label>🌬 CO₂: <span id="co2Value">50</span></label>
 <input type="range" min="0" max="100" value="50" id="co2" class="slider" oninput="update()">
 
 <br><br>
 
 <h3 id="energy">Glucose Produced: 0</h3>
+
+<h4>Plant Growth</h4>
+
+<div class="barBackground">
+<div id="growthBar" class="barFill"></div>
+</div>
 
 </div>
 
@@ -66,11 +87,19 @@ let sun = document.getElementById("sun").value;
 let water = document.getElementById("water").value;
 let co2 = document.getElementById("co2").value;
 
+/* Update displayed slider values */
+document.getElementById("sunValue").textContent = sun;
+document.getElementById("waterValue").textContent = water;
+document.getElementById("co2Value").textContent = co2;
+
+/* Calculate energy */
 let energy = (sun*0.5) + (water*0.3) + (co2*0.2);
 
+/* Show glucose */
 document.getElementById("energy").innerText =
 "Glucose Produced: " + Math.round(energy);
 
+/* Update plant stage */
 let plant = document.getElementById("plant");
 
 if(energy < 30){
@@ -85,6 +114,9 @@ else if(energy < 90){
 else{
     plant.innerHTML = "🌲";
 }
+
+/* Update growth bar */
+document.getElementById("growthBar").style.width = energy + "%";
 
 }
 
