@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Photosynthesis Simulator</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#e8f5e9;
+}
+
+.container{
+    width:400px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.plant{
+    font-size:60px;
+    margin:20px;
+}
+
+.slider{
+    width:100%;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🌱 Photosynthesis Simulator</h1>
+
+<div class="container">
+
+<div id="plant" class="plant">🌱</div>
+
+<label>☀️ Sunlight</label>
+<input type="range" min="0" max="100" value="50" id="sun" class="slider" oninput="update()">
+
+<br><br>
+
+<label>💧 Water</label>
+<input type="range" min="0" max="100" value="50" id="water" class="slider" oninput="update()">
+
+<br><br>
+
+<label>🌬 CO₂</label>
+<input type="range" min="0" max="100" value="50" id="co2" class="slider" oninput="update()">
+
+<br><br>
+
+<h3 id="energy">Glucose Produced: 0</h3>
+
+</div>
+
+<script>
+
+function update(){
+
+let sun = document.getElementById("sun").value;
+let water = document.getElementById("water").value;
+let co2 = document.getElementById("co2").value;
+
+let energy = (sun*0.5) + (water*0.3) + (co2*0.2);
+
+document.getElementById("energy").innerText =
+"Glucose Produced: " + Math.round(energy);
+
+let plant = document.getElementById("plant");
+
+if(energy < 30){
+    plant.innerHTML = "🌱";
+}
+else if(energy < 60){
+    plant.innerHTML = "🌿";
+}
+else if(energy < 90){
+    plant.innerHTML = "🌳";
+}
+else{
+    plant.innerHTML = "🌲";
+}
+
+}
+
+update();
+
+</script>
+
+</body>
+</html>
